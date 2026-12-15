@@ -1,0 +1,32 @@
+title: Бунд
+description: Інтерактивна версія книжки
+lang: uk
+# Change baseurl if the GitHub repository gets a different name than "bund".
+baseurl: "/bund"
+url: "https://culturalgeos-ngo.github.io"
+
+markdown: kramdown
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Each page of the book is one file in _book/ (see README).
+collections:
+  book:
+    output: true
+    permalink: /storinka/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "book"
+    values:
+      layout: "page"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .local-build

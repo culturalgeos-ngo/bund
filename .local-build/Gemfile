@@ -1,0 +1,18 @@
+# Local-only build setup that needs no C compiler (no Xcode command-line tools).
+# Versions match what GitHub Pages runs. The deployed site still uses ../Gemfile.
+source "https://rubygems.org"
+
+gem "jekyll", "3.10.0"
+gem "em-websocket", path: "em-websocket-stub"
+gem "kramdown", "2.4.0"
+gem "kramdown-parser-gfm", "1.1.0"
+gem "liquid", "4.0.4"
+gem "rouge", "3.30.0"
+gem "jekyll-sass-converter", "1.5.2"
+gem "webrick"
+
+group :jekyll_plugins do
+  gem "jekyll-feed", "0.17.0"
+  gem "jekyll-seo-tag", "2.8.0"
+  gem "jekyll-sitemap", "1.4.0"
+end

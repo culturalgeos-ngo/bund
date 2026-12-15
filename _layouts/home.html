@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% assign pages = site.book | sort: "number" %}
+<section class="intro">
+  <h1>{{ site.title }}</h1>
+  {{ content }}
+  {% if pages.size > 0 %}
+  <a class="button" href="{{ pages.first.url | relative_url }}">Почати читати →</a>
+  {% endif %}
+</section>
+
+<section id="zmist" class="contents">
+  <h2>Зміст</h2>
+  <ol class="page-grid">
+    {% for p in pages %}
+    <li>
+      <a href="{{ p.url | relative_url }}">
+        <img src="{{ p.image | replace: '/pages/', '/pages/thumbs/' | relative_url }}" alt="" loading="lazy">
+        <span class="num">{{ p.number }}</span>
+        <span class="t">{{ p.title }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
