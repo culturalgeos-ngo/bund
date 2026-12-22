@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% assign leaves = content | split: "<!-- page -->" %}
+{% assign odd = leaves.size | modulo: 2 %}
+<article class="book-page book-text">
+  <div class="page-bar">
+    <span class="page-num">Сторінка {{ page.number }} / {{ site.book.size }}</span>
+  </div>
+
+  <div class="spreads">
+    {% for leaf in leaves %}
+    <section class="leaf">
+      <div class="leaf-body">
+        {% if forloop.first %}<h1>{{ page.title }}</h1>{% endif %}
+        {{ leaf }}
+        {% if forloop.last and page.references %}
+        <section class="references">
+          <h2>Список джерел</h2>
+          <ul>{% for r in page.references %}<li>{{ r }}</li>{% endfor %}</ul>
+        </section>
+        {% endif %}
+      </div>
+      <p class="running-foot" aria-hidden="true">{% cycle site.title, page.title %}</p>
+    </section>
+    {% endfor %}
+    {% if odd == 1 %}<div class="leaf blank" aria-hidden="true"></div>{% endif %}
+  </div>
+
+  {% include page-nav.html %}
+</article>
+
+<div class="zoom portrait" hidden>
+  <button type="button" class="close" aria-label="Закрити">×</button>
+  <div class="zoom-scroll"><img alt=""></div>
+</div>

@@ -1,0 +1,9 @@
+{% assign pages = site.book | sort: "number" %}
+{% for p in pages %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_i = i | minus: 1 %}{% assign next_i = i | plus: 1 %}
+{% if i > 0 %}{% assign prev = pages[prev_i] %}{% endif %}
+{% assign next = pages[next_i] %}
+<nav class="page-nav">
+  {% if prev %}<a class="prev" rel="prev" href="{{ prev.url | relative_url }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a class="next" rel="next" href="{{ next.url | relative_url }}">{{ next.title }} →</a>{% endif %}
+</nav>

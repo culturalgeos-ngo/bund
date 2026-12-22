@@ -1,0 +1,74 @@
+/* Text pages: open-book spreads with sidenotes set into the text block. */
+.book-text { --serif: "Literata", Georgia, "Times New Roman", serif; --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+
+.spreads { display: grid; grid-template-columns: minmax(0, 1fr); background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+.leaf { display: flex; flex-direction: column; padding: 28px 22px; }
+.leaf.blank, .running-foot { display: none; }
+.leaf-body { flex: 1; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.55; hyphens: auto; overflow-wrap: break-word; }
+.leaf-body h1 {
+  font-family: var(--sans); font-weight: 700; color: var(--blue);
+  font-size: 1.9rem; line-height: 1.12; margin: 0 0 1.4em; hyphens: manual; text-wrap: balance;
+}
+.leaf-body p { margin: 0; }
+.leaf-body p + p { text-indent: 1.5em; }
+.leaf-body blockquote { margin: 1.55em 0 0; padding: 0; color: var(--blue); }
+.leaf-body cite { display: block; margin-top: .6em; font: 400 .875rem/1.4 var(--sans); }
+
+/* Note numbers and notes */
+.note-ref {
+  font: 700 .75rem/1 var(--sans); color: var(--blue); vertical-align: super; text-indent: 0;
+  background: none; border: 0; border-radius: 3px; cursor: pointer; padding: 3px 4px; margin: -3px 0 -3px -2px;
+}
+.note-ref:hover, .note-ref.on { background: var(--blue); color: #fff; }
+.note-ref:focus-visible, .plate-open:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.sidenote {
+  display: none; font: 400 .9375rem/1.4 var(--sans); color: var(--blue);
+  text-indent: 0; text-align: left; hyphens: auto; margin: .7em 0 .9em; padding-top: 6px; border-top: 1px solid var(--blue);
+}
+.sidenote.open { display: block; }
+.note-num { display: block; font-weight: 700; }
+
+/* The letter */
+.plate { margin: 0; text-align: center; }
+.plate-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; filter: drop-shadow(0 3px 7px rgba(40,30,10,.3)); }
+.plate-open img { width: 100%; }
+.plate figcaption { font: 400 .875rem/1.4 var(--sans); color: var(--blue); text-align: left; margin-top: 10px; hyphens: manual; }
+
+/* Single page, notes in the margin */
+@media (min-width: 680px) {
+  .leaf { padding: 56px 13% 36px; }
+  .leaf-body h1 { font-size: 2.3rem; }
+  .note-ref { cursor: default; }
+  .sidenote {
+    display: block; width: 200px; font-size: .84rem; line-height: 1.38; margin-block: .45em .6em;
+    transition: background .15s, box-shadow .15s;
+  }
+  .sidenote.right { float: right; clear: right; margin-left: 20px; margin-right: -70px; }
+  .sidenote.left { float: left; clear: left; margin-right: 20px; margin-left: -70px; }
+  .sidenote.on { background: #e6eafb; box-shadow: 0 0 0 8px #e6eafb; }
+}
+
+/* Open book: two facing pages */
+@media (min-width: 1080px) {
+  .layout-text main { max-width: 1360px; }
+  .spreads { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; background: none; box-shadow: none; }
+  .leaf { background: #fff; padding: 68px 76px 30px 104px; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+  .leaf:nth-child(even) { padding: 68px 104px 30px 76px; }
+  .leaf.blank { display: block; }
+  /* blue light falling into the gutter */
+  .leaf:nth-child(odd) { background: linear-gradient(to left, rgba(31,63,214,.2), rgba(31,63,214,0) 46px) #fff; }
+  .leaf:nth-child(even) { background: linear-gradient(to right, rgba(31,63,214,.2), rgba(31,63,214,0) 46px) #fff; }
+  .sidenote.right { margin-right: -76px; }
+  .sidenote.left { margin-left: -76px; }
+  .running-foot { display: block; margin: 40px 0 0; font: 400 .8rem/1.4 var(--sans); color: var(--muted); }
+  .leaf:nth-child(even) .running-foot { text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) { .sidenote { transition: none; } }
+/* Justified like the printed page, only where the browser can hyphenate Ukrainian (book.js checks). */
+@media (min-width: 680px) { .can-hyphenate .leaf-body p { text-align: justify; } }
+.can-hyphenate .leaf-body .sidenote { text-align: left; }
+.leaf-body blockquote + p { margin-top: 1.55em; }
+.references { clear: both; margin-top: 2.2em; padding-top: 10px; border-top: 1px solid var(--blue); font: 400 .875rem/1.4 var(--sans); }
+.references h2 { margin: 0 0 .6em; font-size: 1rem; color: var(--blue); }
+.references ul { list-style: none; margin: 0; padding: 0; }
+.references li { padding-left: 1.4em; text-indent: -1.4em; margin-bottom: .45em; hyphens: manual; }

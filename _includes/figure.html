@@ -1,0 +1,6 @@
+<figure class="plate">
+  <button type="button" class="plate-open open-zoom" data-src="{{ include.image | relative_url }}" aria-label="Збільшити зображення">
+    <img src="{{ include.image | relative_url }}" alt="{{ include.alt | escape }}"{% if include.clip %} style="clip-path:polygon({{ include.clip }})"{% endif %}>
+  </button>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>

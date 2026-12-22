@@ -1,0 +1,3 @@
+{%- comment -%} Sidenote: {% raw %}{% include note.html n=1 %}{% endraw %} right after the word it belongs to. Text comes from `notes:` in the page's front matter. {%- endcomment -%}
+{%- assign idx = include.n | minus: 1 -%}{%- assign note = page.notes[idx] -%}
+&#8288;<button type="button" class="note-ref" id="ref-{{ include.n }}" aria-expanded="false" aria-controls="note-{{ include.n }}" aria-label="Примітка {{ include.n }}">{{ include.n }}</button><span class="sidenote {{ note.side | default: 'right' }}" id="note-{{ include.n }}" role="note"><span class="note-num">{{ include.n }}</span>{{ note.text | strip | newline_to_br | strip_newlines }}</span>
