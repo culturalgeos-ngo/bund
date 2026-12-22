@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<article class="book-page book-map">
+  <div class="page-bar"><span class="page-num">{% if page.label %}{{ page.label }}. {% endif %}{{ page.title }}</span></div>
+
+  <div class="handmap">
+    <h1>{{ page.heading | default: page.title }}</h1>
+    <p class="map-hint">Наведіть на число, місто чи позначку або торкніться їх, щоб прочитати пояснення.</p>
+    <div class="map-stage">
+      <div class="map-scroll"><svg class="map-svg" viewBox="0 0 1110 760" role="group" aria-label="Намальована від руки контрмапа: міста, які згадують джерела про Бунд"></svg></div>
+      <div class="map-route">
+        <h2>{{ page.route_title }}</h2>
+        <ol>{% for s in page.route %}<li><button type="button"><b>{{ forloop.index }}</b> {{ s.short }}</button></li>{% endfor %}</ol>
+      </div>
+      <div class="map-legend">
+        <h2>{{ page.legend_title }}</h2>
+        <ul>{% for l in page.legend %}<li><button type="button"><svg viewBox="0 0 44 22" data-key="{{ l.key }}" aria-hidden="true"></svg>{{ l.short }}</button></li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="map-note" role="status" hidden><button type="button" class="close" aria-label="Закрити">×</button><h2></h2><p></p></div>
+  </div>
+
+  {% include page-nav.html %}
+</article>
+{% assign home = "href='" | append: site.baseurl | append: "/storinka" %}
+{% capture data %}{"cities": {{ page.cities | jsonify }}, "route": {{ page.route | jsonify }}, "legend": {{ page.legend | jsonify }}, "case860": {{ page.case860 | jsonify }}, "far": {{ page.far | jsonify }}, "towns": {{ page.towns | jsonify }}}{% endcapture %}
+<script type="application/json" id="map-data">{{ data | replace: "href='/storinka", home }}</script>
+<script src="{{ '/assets/js/map.js' | relative_url }}" defer></script>
