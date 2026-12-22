@@ -4,20 +4,18 @@ layout: default
 {% assign leaves = content | split: "<!-- page -->" %}
 {% assign odd = leaves.size | modulo: 2 %}
 <article class="book-page book-text">
-  <div class="page-bar">
-    <span class="page-num">Сторінка {{ page.number }} / {{ site.book.size }}</span>
-  </div>
+  <div class="page-bar"><span class="page-num">{% if page.label %}{{ page.label }}. {% endif %}{{ page.title }}</span></div>
 
   <div class="spreads">
     {% for leaf in leaves %}
-    <section class="leaf">
+    <section class="leaf{% if leaf contains 'class="blue-text"' %} blue{% endif %}">
       <div class="leaf-body">
-        {% if forloop.first %}<h1>{{ page.title }}</h1>{% endif %}
+        {% if forloop.first %}<h1>{{ page.heading | default: page.title }}</h1>{% endif %}
         {{ leaf }}
         {% if forloop.last and page.references %}
         <section class="references">
           <h2>Список джерел</h2>
-          <ul>{% for r in page.references %}<li>{{ r }}</li>{% endfor %}</ul>
+          <ul{% if page.references_numbered %} class="numbered"{% endif %}>{% for r in page.references %}<li id="src-{{ forloop.index }}">{% if page.references_numbered %}<span class="src-num">[{{ forloop.index }}]</span> {% endif %}{{ r }}</li>{% endfor %}</ul>
         </section>
         {% endif %}
       </div>

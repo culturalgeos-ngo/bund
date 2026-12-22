@@ -1,6 +1,9 @@
 ---
-number: 1
-title: Як уможливлювалась спільна дія на відстані
+number: 5
+label: 3
+permalink: /storinka/01-spilna-diia/
+title: Мапа до справи 860
+heading: Як уможливлювалась спільна дія на відстані
 image: /assets/pages/01.jpg
 alt: Мапа-схема пересилання пожертв і звітів комісії, Київ, 1905
 orientation: landscape

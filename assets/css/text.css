@@ -1,5 +1,6 @@
 /* Text pages: open-book spreads with sidenotes set into the text block. */
-.book-text { --serif: "Literata", Georgia, "Times New Roman", serif; --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+:root { --serif: "Literata", Georgia, "Times New Roman", serif; --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+.site-header, .page-bar, .page-nav, .page-text h1, .contents { font-family: var(--sans); }
 
 .spreads { display: grid; grid-template-columns: minmax(0, 1fr); background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
 .leaf { display: flex; flex-direction: column; padding: 28px 22px; }
@@ -17,7 +18,7 @@
 /* Note numbers and notes */
 .note-ref {
   font: 700 .75rem/1 var(--sans); color: var(--blue); vertical-align: super; text-indent: 0;
-  background: none; border: 0; border-radius: 3px; cursor: pointer; padding: 3px 4px; margin: -3px 0 -3px -2px;
+  background: none; border: 0; border-radius: 3px; cursor: pointer; padding: 3px 1px 3px 4px; margin: -3px 0 -3px -2px;
 }
 .note-ref:hover, .note-ref.on { background: var(--blue); color: #fff; }
 .note-ref:focus-visible, .plate-open:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
@@ -50,7 +51,7 @@
 
 /* Open book: two facing pages */
 @media (min-width: 1080px) {
-  .layout-text main { max-width: 1360px; }
+  .layout-text main, .layout-blue main { max-width: 1360px; }
   .spreads { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; background: none; box-shadow: none; }
   .leaf { background: #fff; padding: 68px 76px 30px 104px; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
   .leaf:nth-child(even) { padding: 68px 104px 30px 76px; }
@@ -72,3 +73,50 @@
 .references h2 { margin: 0 0 .6em; font-size: 1rem; color: var(--blue); }
 .references ul { list-style: none; margin: 0; padding: 0; }
 .references li { padding-left: 1.4em; text-indent: -1.4em; margin-bottom: .45em; hyphens: manual; }
+/* Marks such as [не підтверджено], as on the map; links to sources */
+.mark, .cite { color: var(--blue); }
+.cite { text-decoration: none; }
+.cite:hover { text-decoration: underline; }
+.sidenote a { color: inherit; }
+.draft { font-weight: 400; font-size: .75rem; border: 1px solid; border-radius: 3px; padding: 0 4px; margin-left: 4px; }
+.leaf-body > .references:first-child { margin-top: 0; }
+.references li:target { background: #e6eafb; }
+
+/* Blue pages: material still to come */
+.leaf.blue { background: var(--blue); color: #fff; min-height: 300px; }
+.leaf.blue .leaf-body { display: flex; flex-direction: column; font-family: var(--sans); font-size: 1.1rem; }
+.leaf.blue h1 { color: #fff; }
+.leaf.blue p + p { text-indent: 0; }
+.leaf.blue .leaf-body p { text-align: left; }
+.leaf.blue .soon { margin-top: auto; padding-top: 2em; font-size: .95rem; }
+.blue-text { flex: 1; display: flex; flex-direction: column; }
+.blue-text p:first-child { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.leaf.blue.blank { display: none; }
+@media (min-width: 1080px) {
+  .leaf.blue { min-height: 760px; }
+  .leaf.blue .running-foot { color: #fff; }
+  .leaf.blue.blank { display: block; }
+  .leaf.blue:nth-child(odd) { background: linear-gradient(to left, rgba(5,15,80,.45), rgba(5,15,80,0) 46px) var(--blue); }
+  .leaf.blue:nth-child(even) { background: linear-gradient(to right, rgba(5,15,80,.45), rgba(5,15,80,0) 46px) var(--blue); }
+}
+
+/* Cover and contents */
+.layout-home main { max-width: none; padding: 0; }
+.cover {
+  background: var(--blue); color: #fff; font-family: var(--sans); min-height: calc(100vh - 110px); min-height: calc(100svh - 110px);
+  display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 6vw, 88px);
+}
+.cover h1 { font-size: clamp(3rem, 11vw, 10rem); line-height: .95; letter-spacing: -.02em; margin: 0; }
+.cover p { margin: 0; }
+.cover .cover-sub { font-size: clamp(1.3rem, 2.8vw, 2.4rem); line-height: 1.2; margin-top: .8em; }
+.cover .cover-authors { font-size: 1.1rem; margin: auto 0 28px; padding-top: 40px; }
+.cover-start { background: #fff; color: var(--blue); text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 4px; }
+.cover-start:hover { background: #e6eafb; }
+.contents { max-width: 1280px; margin: 0 auto; padding: 48px 24px; }
+.layout-home .contents h2 { font-size: 1.6rem; text-transform: none; letter-spacing: 0; color: var(--blue); margin: 0 0 24px; }
+.tile { display: block; aspect-ratio: 3 / 4; border: 1px solid var(--line); transition: transform .15s; }
+.page-grid a:hover .tile { transform: translateY(-3px); }
+.blue-tile { background: var(--blue); border-color: var(--blue); }
+.text-tile { background: #fff; overflow: hidden; padding: 12%; font: 400 .62rem/1.5 var(--serif); color: #444; }
+.page-grid .t { line-height: 1.3; }
+.how { max-width: 640px; margin-top: 40px; color: var(--muted); }

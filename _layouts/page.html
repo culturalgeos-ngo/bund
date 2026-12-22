@@ -1,15 +1,9 @@
 ---
 layout: default
 ---
-{% assign pages = site.book | sort: "number" %}
-{% for p in pages %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
-{% assign prev_i = i | minus: 1 %}{% assign next_i = i | plus: 1 %}
-{% if i > 0 %}{% assign prev = pages[prev_i] %}{% endif %}
-{% assign next = pages[next_i] %}
-
 <article class="book-page{% if page.orientation == 'portrait' %} portrait{% endif %}">
   <div class="page-bar">
-    <span class="page-num">Сторінка {{ page.number }} / {{ pages.size }}</span>
+    <span class="page-num">{% if page.label %}{{ page.label }}. {% endif %}{{ page.title }}</span>
     {% if page.hotspots %}
     <button type="button" class="toggle-hotspots" aria-pressed="true">Інтерактивні позначки</button>
     {% endif %}
@@ -46,15 +40,12 @@ layout: default
   {% assign body = content | strip %}
   {% if body != "" %}
   <section class="page-text">
-    <h1>{{ page.title }}</h1>
+    <h1>{{ page.heading | default: page.title }}</h1>
     {{ content }}
   </section>
   {% endif %}
 
-  <nav class="page-nav">
-    {% if prev %}<a class="prev" rel="prev" href="{{ prev.url | relative_url }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
-    {% if next %}<a class="next" rel="next" href="{{ next.url | relative_url }}">{{ next.title }} →</a>{% endif %}
-  </nav>
+  {% include page-nav.html %}
 </article>
 
 <div class="zoom" hidden>

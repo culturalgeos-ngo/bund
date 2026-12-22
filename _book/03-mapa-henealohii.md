@@ -1,6 +1,8 @@
 ---
-number: 2
-title: Національно-культурна автономія
+number: 3
+label: 1
+permalink: /storinka/02-natsionalno-kulturna-avtonomiia/
+title: Мапа інтелектуальної генеалогії Бунду
 image: /assets/pages/02.jpg
 alt: Схема ідей національно-культурної автономії від Реннера і Бауера до VI з'їзду Бунду 1905 року
 orientation: portrait

@@ -12,17 +12,19 @@ sips -Z 600 assets/pages/04.jpg --out assets/pages/thumbs/04.jpg
 
 ## Text page (open book with sidenotes)
 
-`_book/04-some-slug.md`. Example to copy: `_book/03-vid-studentskoi-samoorhanizatsii.md`.
+`_book/10-some-slug.md`. Example to copy: `_book/04-pro-studentstvo.md`.
 
 ```
 ---
 layout: text
-number: 4
+number: 10                       # order in the book
+label: 8                         # number shown in the contents (optional)
 title: Назва тексту
 image: /assets/pages/04.jpg      # picture shown on the contents page
 description: Одне речення про текст
 notes:
   - side: left                   # note 1; left on left-hand pages, right on right-hand pages
+    draft: true                  # optional: shows the tag «пропозиція»; delete once approved
     text: |
       Текст примітки.
 references:                      # optional list of sources at the end of the text
@@ -40,9 +42,16 @@ references:                      # optional list of sources at the end of the te
 - A paragraph starting with `> ` is a long quotation, set in blue. Put its source in `<cite>…</cite>`.
 - `clip="x% y%, …"` on a figure is optional: it cuts a document out along its paper edge.
 
+## Blue page (no material yet)
+
+`layout: blue` with `number`, `label`, `title` and optional `subtitle`. Example: `_book/08-memorialna-literatura.md`.
+Inside a text, a blue leaf is `{% include blue-leaf.html text="Ілюстрації" %}` between two `<!-- page -->` marks.
+
+Pages with a `permalink:` line keep the address they were first published at. Leave it as it is.
+
 ## Picture page (map with clickable regions)
 
-Example to copy: `_book/01-spilna-diia.md`. `x`, `y`, `w`, `h` are percentages of the picture.
+Example to copy: `_book/05-mapa-spravy-860.md`. `x`, `y`, `w`, `h` are percentages of the picture.
 
 ## Preview on this computer
 

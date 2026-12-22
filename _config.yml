@@ -1,5 +1,7 @@
-title: Бунд
-description: Інтерактивна версія книжки
+title: Тутешність Бунду
+subtitle: Географії листування і спільної дії
+authors: variable name / назва змінна
+description: Інтерактивна версія видання «Тутешність Бунду. Географії листування і спільної дії»
 lang: uk
 # Change baseurl if the GitHub repository gets a different name than "bund".
 baseurl: "/bund"

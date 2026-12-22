@@ -4,6 +4,6 @@
 {% if i > 0 %}{% assign prev = pages[prev_i] %}{% endif %}
 {% assign next = pages[next_i] %}
 <nav class="page-nav">
-  {% if prev %}<a class="prev" rel="prev" href="{{ prev.url | relative_url }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if prev %}<a class="prev" rel="prev" href="{{ prev.url | relative_url }}">← {{ prev.title }}</a>{% else %}<a class="prev" rel="prev" href="{{ '/' | relative_url }}">← Обкладинка</a>{% endif %}
   {% if next %}<a class="next" rel="next" href="{{ next.url | relative_url }}">{{ next.title }} →</a>{% endif %}
 </nav>

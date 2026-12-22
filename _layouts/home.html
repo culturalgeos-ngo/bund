@@ -2,12 +2,11 @@
 layout: default
 ---
 {% assign pages = site.book | sort: "number" %}
-<section class="intro">
+<section class="cover">
   <h1>{{ site.title }}</h1>
-  {{ content }}
-  {% if pages.size > 0 %}
-  <a class="button" href="{{ pages.first.url | relative_url }}">Почати читати →</a>
-  {% endif %}
+  <p class="cover-sub">{{ site.subtitle }}</p>
+  <p class="cover-authors">{{ site.authors }}</p>
+  <a class="cover-start" href="{{ pages.first.url | relative_url }}">Почати читати →</a>
 </section>
 
 <section id="zmist" class="contents">
@@ -16,11 +15,14 @@ layout: default
     {% for p in pages %}
     <li>
       <a href="{{ p.url | relative_url }}">
-        <img src="{{ p.image | replace: '/pages/', '/pages/thumbs/' | relative_url }}" alt="" loading="lazy">
-        <span class="num">{{ p.number }}</span>
+        {% if p.layout == "blue" %}<span class="tile blue-tile"></span>
+        {% elsif p.image %}<img src="{{ p.image | replace: '/pages/', '/pages/thumbs/' | relative_url }}" alt="" loading="lazy">
+        {% else %}<span class="tile text-tile" aria-hidden="true">{{ p.content | markdownify | strip_html | strip_newlines | truncate: 420, "" }}</span>{% endif %}
+        <span class="num">{{ p.label | default: "&nbsp;" }}</span>
         <span class="t">{{ p.title }}</span>
       </a>
     </li>
     {% endfor %}
   </ol>
+  <div class="how">{{ content }}</div>
 </section>
