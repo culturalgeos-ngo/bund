@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..600&family=Source+Sans+3:wght@400..700&display=swap">
-  <link rel="stylesheet" href="{{ '/assets/css/text.css' | relative_url }}">
+  {% if page.layout == "map" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  {% endif %}<link rel="stylesheet" href="{{ '/assets/css/text.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/map.css' | relative_url }}">
   {% seo title=false %}
 </head>
