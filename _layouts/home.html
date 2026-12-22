@@ -2,17 +2,18 @@
 layout: default
 ---
 {% assign pages = site.book | sort: "number" %}
-<section class="cover">
-  <h1>{{ site.title }}</h1>
-  <p class="cover-sub">{{ site.subtitle }}</p>
-  <p class="cover-authors">{{ site.authors }}</p>
-  <a class="cover-start" href="{{ pages.first.url | relative_url }}">Почати читати →</a>
-</section>
+<article class="book-page cover">
+  <h1 class="visually-hidden">{{ site.title }}. {{ site.subtitle }}</h1>
+  <a class="cover-book" href="{{ pages.first.url | relative_url }}" tabindex="-1">
+    <img src="{{ '/assets/pages/cover-front.jpg' | relative_url }}" width="744" height="980" alt="Обкладинка: Тутешність Бунду. Географії листування і спільної дії. Назва змінна / Variable Name. Контрмапування тутешності. Київ — Берлін, 2026">
+  </a>
+  <nav class="page-nav"><a class="next cover-start" rel="next" href="{{ pages.first.url | relative_url }}">Почати читати →</a></nav>
+</article>
 
 <section id="zmist" class="contents">
   <h2>Зміст</h2>
   <ol class="page-grid">
-    {% for p in pages %}
+    {% for p in pages %}{% if p.layout == 'back-cover' %}{% continue %}{% endif %}
     <li>
       <a href="{{ p.url | relative_url }}">
         {% if p.layout == "blue" %}<span class="tile blue-tile"></span>

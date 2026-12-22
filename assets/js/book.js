@@ -2,29 +2,24 @@
   var page = document.querySelector('.book-page');
   if (!page) return;
 
-  // Justify text only if the browser knows Ukrainian hyphenation; otherwise gaps get ugly.
+  // Never divide a word at the end of a line: keep "соціал-демократична" and "учасни_ці" whole.
+  // Web addresses are left alone, they have to be able to wrap.
   if (page.classList.contains('book-text')) {
-    var probe = document.createElement('div');
-    probe.lang = 'uk';
-    probe.textContent = 'самоорганізація';
-    probe.style.cssText = 'position:absolute;visibility:hidden;width:5em;hyphens:auto;-webkit-hyphens:auto';
-    page.appendChild(probe);
-    var hyphenated = probe.offsetHeight;
-    probe.style.hyphens = probe.style.webkitHyphens = 'none';
-    if (hyphenated > probe.offsetHeight) page.classList.add('can-hyphenate');
-    probe.remove();
-
-    // Break words like "представни_ці" before the last syllable (представ-ни_ці), never at the underscore.
     var walker = document.createTreeWalker(page.querySelector('.spreads'), NodeFilter.SHOW_TEXT), texts = [];
-    while (walker.nextNode()) if (walker.currentNode.data.indexOf('_') > -1) texts.push(walker.currentNode);
+    while (walker.nextNode()) {
+      var node = walker.currentNode;
+      // A dash never starts a line: tie it to the word before it.
+      if (/\S [–—]/.test(node.data)) node.data = node.data.replace(/(\S) (?=[–—])/g, '$1\u00a0');
+      if (/\S[-_–]\S/.test(node.data) && !/https?:/.test(node.data)) texts.push(node);
+    }
     texts.forEach(function (t) {
       var parts = document.createDocumentFragment();
-      t.data.split(/(\S{2}_\S*)/).forEach(function (s) {
-        if (s.indexOf('_') < 0) { parts.append(s); return; }
+      t.data.split(/(\S+[-_–]\S+)/).forEach(function (s, i) {
+        if (i % 2 === 0) { parts.append(s); return; }
         var span = document.createElement('span');
-        span.style.whiteSpace = 'nowrap';
+        span.className = 'whole';
         span.textContent = s;
-        parts.append("\u00AD", span);
+        parts.append(span);
       });
       t.replaceWith(parts);
     });
@@ -61,10 +56,15 @@
   var zoom = document.querySelector('.zoom');
   function closeZoom() { zoom.hidden = true; document.body.style.overflow = ''; }
   page.querySelectorAll('.open-zoom').forEach(function (b) { b.addEventListener('click', function () {
-    if (b.dataset.src) zoom.querySelector('img').src = b.dataset.src;
+    if (b.dataset.src) {
+      var big = zoom.querySelector('img');
+      big.src = b.dataset.src;
+      // Small photos: enlarge at most twice, so they stay readable instead of blurred.
+      big.style.maxWidth = b.querySelector('img').naturalWidth * 2 + 'px';
+    }
     zoom.hidden = false; document.body.style.overflow = 'hidden';
   }); });
-  zoom.addEventListener('click', closeZoom);
+  if (zoom) zoom.addEventListener('click', closeZoom);
   // Sidenotes: on wide screens they are always visible, and pointing at a number
   // or a note lights up the pair; on phones a tap on the number unfolds the note.
   page.querySelectorAll('.note-ref').forEach(function (ref) {
@@ -84,8 +84,8 @@
 
   // Keyboard: ← → turn pages, Esc closes.
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!zoom.hidden) closeZoom(); else show(null); return; }
-    if (e.altKey || e.ctrlKey || e.metaKey || !zoom.hidden) return;
+    if (e.key === 'Escape') { if (zoom && !zoom.hidden) closeZoom(); else show(null); return; }
+    if (e.altKey || e.ctrlKey || e.metaKey || (zoom && !zoom.hidden)) return;
     var link = e.key === 'ArrowLeft' ? page.querySelector('.page-nav .prev')
              : e.key === 'ArrowRight' ? page.querySelector('.page-nav .next') : null;
     if (link) location.href = link.href;

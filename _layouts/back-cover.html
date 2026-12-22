@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="book-page cover">
+  <h1 class="visually-hidden">{{ page.title }}</h1>
+  <a class="cover-book" href="{{ '/' | relative_url }}" aria-label="До початку книжки">
+    <img src="{{ page.image | relative_url }}" width="706" height="982" alt="Задня обкладинка: синє тло зі знаком контрмапування — лінія між двома точками, перетнута пунктиром">
+  </a>
+  {% include page-nav.html %}
+</article>

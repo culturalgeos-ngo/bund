@@ -1,6 +1,6 @@
 :root {
-  --blue: #1f3fd6;
-  --blue-soft: rgba(31, 63, 214, .12);
+  --blue: #113edb;
+  --blue-soft: rgba(17, 62, 219, .12);
   --ink: #111;
   --muted: #666;
   --paper: #fbfaf7;
@@ -66,13 +66,13 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 .hotspot .dot {
   position: absolute; top: -12px; left: -12px; width: 26px; height: 26px; border-radius: 50%;
   background: var(--blue); color: #fff; font-size: 13px; font-weight: 700;
-  display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(31,63,214,.2);
+  display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(17,62,219,.2);
   animation: pulse 2.4s ease-in-out infinite;
 }
 .hotspot:hover, .hotspot:focus-visible, .hotspot.active { background: var(--blue-soft); border-color: var(--blue); outline: none; }
 .hotspot.active .dot { animation: none; }
 .hotspots-off .hotspot { display: none; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(31,63,214,0); } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(17,62,219,0); } }
 
 .hotspot-panel {
   position: relative; margin: 16px auto 0; max-width: 720px; padding: 16px 44px 12px 20px;
